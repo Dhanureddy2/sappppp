@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>UI5 PDF Extractor</title>
+
+    <style>
+        html, body, body > div, #container, #container-uiarea {
+            height: 100%;
+            margin: 0;
+        }
+    </style>
+
+    <!-- Load PDF.js -->
+    <script src="lib/pdf.js"></script>
+
+    <script>
+        // Configure PDF worker
+        window.addEventListener("load", function () {
+            if (window.pdfjsLib) {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = "lib/pdf.worker.js";
+                console.log("PDF.js worker loaded successfully");
+            } else {
+                console.error("PDF.js not loaded");
+            }
+        });
+    </script>
+
+    <!-- SAPUI5 Bootstrap -->
+    <script
+        id="sap-ui-bootstrap"
+        src="resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-resourceroots='{
+            "com.ui5pdfextracter.ui5pdfuploader": "./"
+        }'
+        data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-frameOptions="trusted"
+        data-sap-ui-libs="sap.m,sap.ui.unified,sap.ui.core">
+    </script>
+
+</head>
+
+<body class="sapUiBody sapUiSizeCompact">
+
+    <!-- SAPUI5 Component Container -->
+    <div
+        data-sap-ui-component
+        data-name="com.ui5pdfextracter.ui5pdfuploader"
+        data-id="container"
+        data-settings='{"id":"com.ui5pdfextracter.ui5pdfuploader"}'
+        data-handle-validation="true">
+    </div>
+
+</body>
+
+</html>

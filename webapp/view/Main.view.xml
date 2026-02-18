@@ -1,0 +1,107 @@
+<mvc:View
+    controllerName="com.ui5pdfextracter.ui5pdfuploader.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:unified="sap.ui.unified">
+
+<Page title="PDF Extractor">
+
+<VBox class="sapUiSmallMargin" width="100%">
+
+<!-- File Upload -->
+<unified:FileUploader
+    id="fileUploader"
+    fileType="pdf"
+    change="onFileSelect"
+    width="400px"
+    placeholder="Select PDF file"/>
+
+<!-- Buttons -->
+<HBox class="sapUiSmallMarginTop" spacing="10px">
+
+
+
+<Button
+    text="Extract Text"
+    press="onExtractText"
+    type="Accept"/>
+
+<Button
+    text="Export to Excel"
+    press="onExportExcel"
+    type="Emphasized"
+    icon="sap-icon://excel-attachment"/>
+
+</HBox>
+
+
+<!-- Extracted Text -->
+<TextArea
+    id="textArea"
+    width="100%"
+    rows="8"
+    class="sapUiSmallMarginTop"
+    placeholder="Extracted text will appear here"/>
+
+<!-- Table Title -->
+<Title
+    text="Extracted Pilgrim Information"
+    level="H4"
+    class="sapUiSmallMarginTop"/>
+
+<!-- Pilgrim Table -->
+<Table
+    id="pilgrimTable"
+    items="{pilgrimModel>/pilgrims}"
+    class="sapUiSmallMarginTop"
+    width="100%">
+
+<columns>
+
+<Column>
+<Text text="Pilgrim Name"/>
+</Column>
+
+<Column>
+<Text text="Booking Date"/>
+</Column>
+
+<Column>
+<Text text="Amount"/>
+</Column>
+
+<Column>
+<Text text="Booking ID"/>
+</Column>
+
+<Column>
+<Text text="Gender/Age"/>
+</Column>
+
+</columns>
+
+<items>
+
+<ColumnListItem>
+
+<cells>
+
+<Text text="{pilgrimModel>name}"/>
+<Text text="{pilgrimModel>date}"/>
+<Text text="{pilgrimModel>amount}"/>
+<Text text="{pilgrimModel>bookingId}"/>
+<Text text="{pilgrimModel>genderAge}"/>
+
+</cells>
+
+</ColumnListItem>
+
+</items>
+
+</Table>
+
+</VBox>
+
+</Page>
+
+</mvc:View>

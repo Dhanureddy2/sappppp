@@ -1,0 +1,155 @@
+{
+  "_version": "1.81.0",
+
+  "sap.app": {
+    "id": "com.ui5pdfextracter.ui5pdfuploader",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+
+    "resources": "resources.json"
+  },
+
+  "sap.ui": {
+
+    "technology": "UI5",
+
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+
+  },
+
+  "sap.ui5": {
+
+    "flexEnabled": true,
+
+    "rootView": {
+
+      "viewName": "com.ui5pdfextracter.ui5pdfuploader.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+
+    },
+
+    "dependencies": {
+
+      "minUI5Version": "1.144.1",
+
+      "libs": {
+
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.unified": {},
+        "sap.ui.export": {}
+
+      }
+
+    },
+
+    "contentDensities": {
+
+      "compact": true,
+      "cozy": true
+
+    },
+
+    "models": {
+
+      "i18n": {
+
+        "type": "sap.ui.model.resource.ResourceModel",
+
+        "settings": {
+
+          "bundleName": "com.ui5pdfextracter.ui5pdfuploader.i18n.i18n"
+
+        }
+
+      }
+
+    },
+
+    "resources": {
+
+      "js": [
+
+        {
+          "uri": "lib/pdf.js"
+        }
+
+      ],
+
+      "css": [
+
+        {
+          "uri": "css/style.css"
+        }
+
+      ]
+
+    },
+
+    "routing": {
+
+      "config": {
+
+        "routerClass": "sap.m.routing.Router",
+
+        "viewType": "XML",
+
+        "viewPath": "com.ui5pdfextracter.ui5pdfuploader.view",
+
+        "controlId": "app",
+
+        "controlAggregation": "pages",
+
+        "async": true,
+
+        "transition": "slide"
+
+      },
+
+      "routes": [
+
+        {
+
+          "name": "RouteMain",
+
+          "pattern": "",
+
+          "target": "TargetMain"
+
+        }
+
+      ],
+
+      "targets": {
+
+        "TargetMain": {
+
+          "viewType": "XML",
+
+          "viewName": "Main",
+
+          "viewId": "Main"
+
+        }
+
+      }
+
+    }
+
+  }
+
+}
